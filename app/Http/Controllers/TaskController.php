@@ -35,7 +35,7 @@ class TaskController extends Controller
      */
     public function show($id)
     {
-        $task = task::findOrFail($id);
+        $task = Task::findOrFail($id);
         return response()->json($task,200);
     }
 
@@ -44,7 +44,7 @@ class TaskController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $task = task::findOrFail($id);
+        $task = Task::findOrFail($id);
         $validated = $request->validate([
             'title' => 'required|max:255',
             'description' => 'nullable',
